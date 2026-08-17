@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_spm_lda_event_init",
+  "source_file": "spm.sas",
+  "source_blob_sha": "c55ad8c13df4e9fbdd644c5e685efeec616348b1",
+  "source_commit": "f37de1efb6f9a4b0616f1eeabee73f1261497127",
+  "notes": "Steps 0-2 of spm.sas (data curation, PROC MIXED LDA submodel, PROC TRANSPOSE, PROC LIFEREG Weibull event submodel) run unmodified against a 24-subject/96-row balanced subsample (10 dementia, 14 censored) of the repo's own simdata.csv, inlined via DATALINES since the shipped runner does not upload data files. PROC IMPORT of the CSV path was replaced with an equivalent INPUT/DATALINES step; PROC MIXED reaches convergence and PROC LIFEREG produces full Weibull parameter estimates. Steps 3-4 (PROC NLMIXED joint SPM likelihood via MODEL _first ~ GENERAL()) were investigated and confirmed to work correctly in Jenner (converges, produces correct parameter estimates even at 2 subjects) but are not included as a bundle: this script's specific 17-parameter dual-submodel likelihood is slow enough per-iteration that even the minimum viable subject count sits right at the anonymous-tier 30-second execution cap, which is not a reproducible basis for a pinned bundle."
+}
