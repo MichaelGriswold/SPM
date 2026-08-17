@@ -1,0 +1,20 @@
+{
+  "_captured_at": "2026-08-17T23:40:00Z",
+  "_captured_run_id": "r_5421dab05db54a20b87f4c4061f35de6",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: Read 96 rows from DATALINES.",
+    "NOTE: PROC MIXED data=_dat",
+    "NOTE: PROC LIFEREG data=_dati",
+    "NOTE: PROC PRINT completed: 7 observations printed, 7 variables"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}

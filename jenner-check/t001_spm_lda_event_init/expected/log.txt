@@ -1,0 +1,69 @@
+NOTE: Option OBS changed to 100000.
+NOTE: DATA WORK._dat
+
+NOTE: Processing inline DATALINES (96 lines)
+
+NOTE: Read 96 rows from DATALINES.
+NOTE: Wrote WORK._dat (96 rows, 10 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC SORT data=_dat
+
+NOTE: Read 96 rows from _dat.
+NOTE: Wrote _dat (96 rows, 10 columns).
+NOTE: PROC SORT statement used.
+NOTE: DATA _dat
+
+
+NOTE: Read 84 rows from _dat.
+NOTE: Wrote _dat (84 rows, 13 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC MIXED data=_dat
+
+NOTE: PROC MIXED: using Python wrapper (mixed_renderer.py).
+NOTE: PROC MIXED results written to: ./ods_output/mixed_results.spec.json
+NOTE: Formula: globz ~ brainloss + time + brainloss_time + age0 + male
+NOTE: Group variable: id
+NOTE: Estimation method: ML (reml=False)
+NOTE: Results written to: ./ods_output/mixed_results.json
+NOTE: ODS plot written: mixed_residuals_vs_predicted.spec.json
+NOTE: ODS plot written: mixed_residual_histogram_panel.spec.json
+NOTE: ODS plot written: mixed_residuals_vs_obs_order.spec.json
+NOTE: ODS plot written: mixed_qq_plot.spec.json
+NOTE: ODS plot written: mixed_diagnostics.spec.json
+NOTE: PROC MIXED ODS Graphics generated.
+NOTE: ODS OUTPUT: SolutionF written to 'modelbased'.
+NOTE: ODS OUTPUT: CovParms written to 'covp'.
+NOTE: ODS OUTPUT: SolutionR written to 'sr'.
+NOTE: PROC TRANSPOSE data=sr
+
+NOTE: Created 24 rows.
+NOTE: Output written to /tmp/work/r_5421dab05db54a20b87f4c4061f35de6/work/de4455de-0e25-4405-8dc7-c92fc9348279/re.avro.
+NOTE: DATA _dati
+
+NOTE: Stream 1 processed 84 rows, max BY-group size: 4 (O(1) memory verified)
+NOTE: Stream 2 processed 24 rows, max BY-group size: 1 (O(1) memory verified)
+
+NOTE: Wrote _dati (84 rows, 15 columns).
+NOTE: DATA elapsed:
+  wall  0.01 seconds
+  cpu   0.01 seconds
+NOTE: PROC LIFEREG data=_dati
+
+NOTE: PROC LIFEREG using Python wrapper
+NOTE: ODS OUTPUT: ParameterEstimates -> event_ests (6 rows)
+NOTE: LIFEREG graphics written to: ./ods_output/lifereg_output.svg
+NOTE: DATA event_ests
+
+
+NOTE: Read 7 rows from event_ests.
+NOTE: Wrote event_ests (7 rows, 7 columns).
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+NOTE: PROC PRINT data=event_ests
+
+NOTE: PROC PRINT completed: 7 observations printed, 7 variables
